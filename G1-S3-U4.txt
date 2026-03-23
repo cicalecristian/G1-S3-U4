@@ -17,3 +17,37 @@ SELECT *
 FROM prodotti
 WHERE EXTRACT(YEAR FROM data_attivazione) = 2020 AND 
 (in_produzione OR in_commercio)
+
+Ex. 5:
+SELECT * FROM fatture JOIN clienti on id_cliente = numero_cliente
+WHERE importo < 1000
+
+Ex. 6: 
+SELECT fa.numero_fattura, fa.importo, fa.iva, fa.data_fattura, fo.numero_fornitore
+FROM fatture fa JOIN fornitori fo on fa.numero_fornitore = fo.numero_fornitore
+
+Ex. 7:
+SELECT EXTRACT(YEAR FROM data_fattura) AS anno, 
+       COUNT(*) AS numero_fatture
+FROM fatture
+WHERE iva = 20
+GROUP BY EXTRACT(YEAR FROM data_fattura)
+ORDER BY anno;
+
+Ex. 8:
+SELECT EXTRACT(YEAR FROM data_fattura) AS anno,
+       COUNT(*) AS numero_fatture,
+       SUM(importo) AS totale_importi
+FROM fatture
+GROUP BY EXTRACT(YEAR FROM data_fattura)
+ORDER BY anno;
+
+Ex. 9:
+SELECT EXTRACT(YEAR FROM data_fattura) AS anno,
+       COUNT(*) AS numero_fatture,
+       SUM(importo) AS totale_importi
+FROM fatture
+WHERE tipologia = 'Prodotto'
+GROUP BY EXTRACT(YEAR FROM data_fattura)
+HAVING COUNT(*) > 2
+ORDER BY anno;
