@@ -1,0 +1,19 @@
+Ex. 1:
+SELECT * FROM clienti
+WHERE nome = 'Mario'
+
+Ex. 2:
+SELECT *
+FROM clienti
+WHERE EXTRACT(YEAR FROM anno_di_nascita) = 1982;
+
+Ex. 3:
+SELECT *
+FROM fatture
+WHERE iva = '22.00'
+
+Ex. 4: 
+SELECT *
+FROM prodotti
+WHERE EXTRACT(YEAR FROM data_attivazione) = 2020 AND 
+(in_produzione OR in_commercio)
